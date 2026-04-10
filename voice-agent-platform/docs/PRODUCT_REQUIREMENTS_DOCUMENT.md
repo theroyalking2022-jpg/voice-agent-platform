@@ -402,7 +402,25 @@ Our vision is to democratize access to advanced conversational AI, allowing any 
 ---
 
 ## 4.0 Technical & Architectural Requirements
-*(This section will be detailed by a specialist agent.)*
+
+### 4.1 Technology Stack
+*   **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, Shadcn UI. This provides a fast, modern, and highly composable UI layer that is widely supported by AI coding tools.
+*   **Backend:** Python 3.11+, FastAPI. Chosen for its native asynchronous capabilities, high performance, and excellent data validation via Pydantic.
+*   **Database:** PostgreSQL. Accessed entirely via the `asyncpg` library for high-concurrency async database operations. 
+*   **Authentication Provider:** Supabase Auth (via Google OAuth). *Crucial detail: All Supabase SDK interactions happen strictly on the backend. The frontend receives an abstracted session cookie.*
+*   **External Services:** Twilio (Telephony), Stripe (Billing), LLM Providers (OpenAI/Anthropic).
+
+### 4.2 System Architecture Principles
+1.  **Backend-Driven Auth & State:** The frontend never talks to the database or auth provider directly. The backend issues a standardized, provider-agnostic HttpOnly session cookie.
+2.  **Async-First:** Because voice calling involves heavy I/O operations (waiting for Twilio webhooks, waiting for LLM responses, database reads/writes), the entire Python backend must be strictly asynchronous.
+3.  **Tenant Isolation:** Every database query must include the `organization_id` to ensure strict multi-tenant data isolation.
+
+### 4.3 High-Level Database Schema (Core Entities)
+*   **`organizations`**: `id` (UUID), `name`, `stripe_customer_id`, `created_at`.
+*   **`users`**: `id` (UUID), `organization_id` (FK), `email`, `full_name`, `auth_provider_sub` (Google ID), `role` (Admin/User).
+*   **`agents`**: `id` (UUID), `organization_id` (FK), `name`, `system_prompt`, `voice_id`, `assigned_phone_number`, `status` (Active/Archived).
+*   **`campaigns`**: `id` (UUID), `organization_id` (FK), `agent_id` (FK), `name`, `status` (Pending/Running/Completed).
+*   **`call_logs`**: `id` (UUID), `organization_id` (FK), `agent_id` (FK), `campaign_id` (FK, nullable), `contact_number`, `call_duration_seconds`, `disposition` (Enum), `transcript` (Text), `recording_url`, `created_at`.
 
 ---
 
