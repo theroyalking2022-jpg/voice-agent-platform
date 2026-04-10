@@ -1,0 +1,10 @@
+Here is my final recommendation:
+
+For the MVP:
+1. Deployment: Start with a Docker container on GCP Cloud Run or Azure App Service. This is faster and simpler than Kubernetes for day one.
+2. Telephony: Use Twilio. It lets us launch quickly and focus on the AI, not on complex telecom infrastructure.
+
+For Scale:
+1. Telephony: Once volume is high, we will swap Twilio for a custom telephony solution using FreeSWITCH and wholesale SIP Trunks (from a provider like Telnyx or Bandwidth). This will cut per-minute costs by 50-80%.
+
+This two-phase approach gives us speed now and cost-efficiency later.
