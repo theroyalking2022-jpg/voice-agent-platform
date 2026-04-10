@@ -2,6 +2,9 @@
 
 Skills define _how_ tools work. This file is for _your_ specifics — the stuff that's unique to your setup.
 
+## Git Repositories
+- **voice-agent-platform:** https://github.com/theroyalking2022-jpg/voice-agent-platform
+
 ## What Goes Here
 
 Things like:
