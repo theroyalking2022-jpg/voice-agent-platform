@@ -30,9 +30,11 @@ You MUST read and adhere to these rules before generating any code for this proj
 ## 3. Backend Guidelines (Python / FastAPI)
 
 ### Tech Stack
-- Python 3.11+, FastAPI, `asyncpg` (for PostgreSQL), Pydantic (V2).
+- Python 3.11+, FastAPI, `asyncpg` (for PostgreSQL), Pydantic (V2), `uv` (Package Manager), Docker.
 
 ### Best Practices
+- **Package Management (`uv`):** Use Astral's `uv` for lightning-fast Python dependency management. Do not use standard `pip` or `poetry`. Manage dependencies via `pyproject.toml` and `uv.lock`.
+- **Dockerization:** The backend MUST run in a Docker container. Create a multi-stage `Dockerfile` optimized for `uv` caching. Include a `docker-compose.yml` for local development that spins up the backend, frontend, and a local PostgreSQL instance.
 - **Async Everything:** Voice AI is I/O bound. You must use `async def` for all route handlers. Use `asyncpg` for all database interactions. Never use synchronous blocking libraries (like `requests` or `psycopg2`) inside an async route without offloading to a thread pool. Use `httpx` for outbound HTTP calls.
 - **No ORM Magic:** We are using raw SQL via `asyncpg` for maximum performance and clarity, NOT SQLAlchemy or Prisma. Write clean, parameterized SQL queries.
 - **Pydantic Validation:** All incoming request bodies and outgoing response bodies must be strongly typed using Pydantic V2 models.

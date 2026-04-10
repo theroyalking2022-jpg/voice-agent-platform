@@ -416,11 +416,26 @@ Our vision is to democratize access to advanced conversational AI, allowing any 
 3.  **Tenant Isolation:** Every database query must include the `organization_id` to ensure strict multi-tenant data isolation.
 
 ### 4.3 High-Level Database Schema (Core Entities)
-*   **`organizations`**: `id` (UUID), `name`, `stripe_customer_id`, `created_at`.
+To support the enterprise features (DNC, AMD, Templates, Campaigns), the schema extends beyond the basics. Here are the core tables:
+
+**Core Identity & Billing:**
+*   **`organizations`**: `id` (UUID), `name`, `stripe_customer_id`, `subscription_tier`, `created_at`.
 *   **`users`**: `id` (UUID), `organization_id` (FK), `email`, `full_name`, `auth_provider_sub` (Google ID), `role` (Admin/User).
-*   **`agents`**: `id` (UUID), `organization_id` (FK), `name`, `system_prompt`, `voice_id`, `assigned_phone_number`, `status` (Active/Archived).
-*   **`campaigns`**: `id` (UUID), `organization_id` (FK), `agent_id` (FK), `name`, `status` (Pending/Running/Completed).
-*   **`call_logs`**: `id` (UUID), `organization_id` (FK), `agent_id` (FK), `campaign_id` (FK, nullable), `contact_number`, `call_duration_seconds`, `disposition` (Enum), `transcript` (Text), `recording_url`, `created_at`.
+*   **`integrations`**: `id` (UUID), `organization_id` (FK), `provider` (e.g., 'twilio'), `encrypted_credentials` (JSON), `status`.
+
+**Agent & Knowledge Management:**
+*   **`agent_templates`**: `id` (UUID), `name`, `industry`, `base_prompt`, `expected_kpis`, `is_global` (Boolean).
+*   **`agents`**: `id` (UUID), `organization_id` (FK), `template_id` (FK, nullable), `name`, `system_prompt`, `negative_prompts` (JSON), `voice_id`, `status`.
+*   **`knowledge_documents`**: `id` (UUID), `organization_id` (FK), `agent_id` (FK), `file_url`, `content_text`, `type` (PDF/URL).
+
+**Telephony & Compliance:**
+*   **`phone_numbers`**: `id` (UUID), `organization_id` (FK), `agent_id` (FK, nullable), `e164_number`, `twilio_sid`, `status`.
+*   **`dnc_numbers`**: `id` (UUID), `organization_id` (FK), `e164_number`, `added_by` (FK), `created_at`.
+
+**Campaigns & Analytics:**
+*   **`campaigns`**: `id` (UUID), `organization_id` (FK), `agent_id` (FK), `name`, `timezone_rules` (JSON), `amd_action` (Enum), `status`.
+*   **`campaign_contacts`**: `id` (UUID), `campaign_id` (FK), `e164_number`, `name`, `custom_data` (JSON), `call_status` (Pending/Called/Failed).
+*   **`call_logs`**: `id` (UUID), `organization_id` (FK), `agent_id` (FK), `campaign_id` (FK, nullable), `contact_number`, `duration_seconds`, `disposition` (Enum), `transcript` (Text), `recording_url`, `created_at`.
 
 ---
 
