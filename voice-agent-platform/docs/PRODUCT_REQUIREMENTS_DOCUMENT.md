@@ -262,6 +262,81 @@ Our vision is to democratize access to advanced conversational AI, allowing any 
 
 ---
 
+### 3.5 Epic: Dashboard & Call Analytics
+**Focus:** To provide users with clear, actionable insights into their agents' performance, call outcomes, and overall operational effectiveness. The dashboard should be the central hub for understanding value and identifying areas for improvement.
+
+**User Stories:**
+
+**3.5.1: High-Level Performance Dashboard**
+*   **User Story:** As "Sam," the Sales Manager, I want to see a single dashboard with the most important KPIs as soon as I log in, so that I can get a 5-minute overview of my team's performance for the day.
+*   **Description:** This is the primary landing page for a logged-in user. It will feature a series of widgets displaying key metrics over a selectable time period (e.g., Today, Last 7 Days, Last 30 Days).
+*   **Acceptance Criteria:**
+    *   [ ] The dashboard is the default view after login.
+    *   [ ] A date range filter is prominently displayed.
+    *   [ ] The dashboard must contain at least the following KPI widgets:
+        *   **Total Calls:** The total number of outbound/inbound calls made.
+        *   **Average Call Duration:** The average length of a call.
+        *   **Connection Rate:** Percentage of calls that were answered.
+        *   **Outcomes Funnel:** A visualization (e.g., a bar or funnel chart) showing the breakdown of call outcomes (e.g., "Demo Booked," "Not Interested," "Follow-up Required").
+    *   [ ] The data on the dashboard updates in near-real-time.
+    *   [ ] Each widget should be clickable, leading to a more detailed report page.
+*   **UI/UX Considerations:** The design must be clean and easy to scan. Use data visualization best practices to make the charts intuitive. Ensure the page loads quickly.
+*   **Assumptions & Dependencies:** A system for logging call metadata and outcomes must be in place.
+
+**3.5.2: Detailed Call Log**
+*   **User Story:** As "Maria," the recruiter, I want to view a detailed log of every call made, so that I can investigate specific interactions or track the history of communication with a particular candidate.
+*   **Description:** A searchable and filterable table view of all individual call records.
+*   **Acceptance Criteria:**
+    *   [ ] A "Calls" page displays a paginated table of all calls for the organization.
+    *   [ ] Each row in the table must display: Call Timestamp, Agent Name, To/From Number, Call Duration, and Final Outcome.
+    *   [ ] The log must be searchable by phone number.
+    *   [ ] The log must be filterable by Agent, Date Range, and Outcome.
+    *   [ ] Clicking on a row navigates to the "Individual Call Review" page (3.5.3).
+*   **UI/UX Considerations:** The table should support sorting by any column. Outcomes should be color-coded for quick identification.
+*   **Assumptions & Dependencies:** All call data is being stored reliably in the database.
+
+**3.5.3: Individual Call Review**
+*   **User Story:** As a user, I want to drill down into a single call to review its full transcript and listen to the recording, so that I can perform quality control and understand exactly what was said.
+*   **Description:** This is the most granular view, providing all available data for a single call.
+*   **Acceptance Criteria:**
+    *   [ ] The page displays summary information for the call (Timestamp, Agent, Duration, etc.).
+    *   [ ] An embedded audio player allows the user to listen to the full call recording.
+    *   [ ] A full, time-stamped transcript of the conversation is displayed.
+    *   [ ] The transcript should differentiate between the agent and the person who was called.
+    *   [ ] (Future Iteration) Clicking on a line in the transcript should seek the audio player to that point in the recording.
+*   **UI/UX Considerations:** The audio player should be easy to use with standard controls (play, pause, scrub). The transcript should be highly readable.
+*   **Assumptions & Dependencies:** Call recordings are being successfully generated and stored. A speech-to-text service is in place to generate transcripts.
+
+---
+
+### 3.6 Epic: Billing & Subscription Management
+**Focus:** To provide a self-serve billing portal where users can subscribe to plans, manage their payment methods, and view their usage and invoices.
+
+**User Stories:**
+
+**3.6.1: View Subscription Plans & Upgrade**
+*   **User Story:** As "Sam," the Sales Manager, I want to see the available pricing tiers and upgrade my account, so that I can increase my monthly call minute limit and access premium voices.
+*   **Description:** A pricing page that displays the available plans (e.g., Starter, Pro, Enterprise) and their respective features and limits.
+*   **Acceptance Criteria:**
+    *   [ ] A "Billing" or "Subscription" page is accessible from the user's settings.
+    *   [ ] The page clearly displays the user's current active plan and billing cycle.
+    *   [ ] The page lists alternative plans with their features and prices.
+    *   [ ] Clicking "Upgrade" or "Subscribe" initiates a secure checkout flow (e.g., Stripe Checkout).
+    *   [ ] Upon successful payment, the user's tenant record is updated with the new plan details and limits.
+*   **UI/UX Considerations:** The pricing tiers should be easy to compare. The checkout process should be frictionless and handle errors gracefully.
+*   **Assumptions & Dependencies:** Requires integration with a payment gateway like Stripe.
+
+**3.6.2: Manage Payment Methods & Invoices**
+*   **User Story:** As a user, I want to update my credit card and download past invoices, so that I can keep my account active and manage my accounting.
+*   **Description:** A self-serve portal for financial housekeeping.
+*   **Acceptance Criteria:**
+    *   [ ] Users can add, remove, or set a default payment method.
+    *   [ ] A list of past billing cycles is available with an option to download a PDF invoice for each.
+    *   [ ] Users can cancel their subscription, which downgrades them to a free/inactive tier at the end of their current billing cycle.
+*   **UI/UX Considerations:** Rely on the payment provider's customer portal (e.g., Stripe Customer Portal) if possible to reduce custom frontend development for sensitive financial data.
+
+---
+
 ## 4.0 Technical & Architectural Requirements
 *(This section will be detailed by a specialist agent.)*
 
